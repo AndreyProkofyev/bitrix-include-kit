@@ -1,0 +1,43 @@
+{
+    "name": "proand/bitrix-include-kit",
+    "description": "Include actions for page blocks in Bitrix site templates: controller, DTO and PHP view",
+    "type": "library",
+    "keywords": ["bitrix", "1c-bitrix", "mvc", "views"],
+    "authors": [
+        {
+            "name": "Prokofuev Andrew",
+            "homepage": "https://github.com/AndreyProkofyev"
+        }
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "psr/log": "^1.1 || ^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.4.1",
+        "phpunit/phpunit": "^10.5.62",
+        "rector/rector": "^2.9.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Proand\\Bitrix\\Include\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Proand\\Bitrix\\Include\\Tests\\": "tests/",
+            "App\\": "examples/local/classes/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --no-progress",
+        "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+        "rector:check": "rector process --dry-run --no-progress-bar",
+        "quality": "@php .github/scripts/quality.php"
+    },
+    "suggest": {
+        "proand/bitrix-mvc-iblock": "Read typed catalog data from Bitrix iblocks",
+        "proand/bitrix-cache": "Cache service results and invalidate them on iblock changes"
+    }
+}

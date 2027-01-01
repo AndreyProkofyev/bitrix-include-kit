@@ -1,0 +1,17 @@
+parameters:
+    level: 8
+    phpVersion: 80300
+    rememberPossiblyImpureFunctionValues: false
+    treatPhpDocTypesAsCertain: false
+    scanFiles:
+        - tests/Fixtures/bitrix.stub
+    paths:
+        - src
+        - tests
+        - examples
+    ignoreErrors:
+        # Both supported PHPUnit edges check these names at runtime in CI.
+        -
+            identifier: argument.named
+            message: '#PHPUnit#'
+            path: tests/Unit/*

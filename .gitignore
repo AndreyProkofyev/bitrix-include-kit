@@ -1,0 +1,5 @@
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+!/examples/bitrix/.settings_extra.php
+/composer.lock

@@ -1,0 +1,51 @@
+name: Bitrix Include Kit
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+        deps: ['lowest', 'latest']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      # Keep the actual lower bound in the lock so composer audit can fail on it.
+      - env:
+          COMPOSER_NO_SECURITY_BLOCKING: '1'
+          DEPS: ${{ matrix.deps }}
+        run: |
+          args=(--no-interaction --prefer-dist --no-audit)
+          if [ "$DEPS" = lowest ]; then args+=(--prefer-lowest --prefer-stable); fi
+          composer update "${args[@]}"
+      - run: composer check-platform-reqs
+      - run: composer dump-autoload --optimize --strict-psr
+      - run: composer audit
+      - run: composer quality
+      - run: composer test
+      - run: composer analyse
+      - run: composer rector:check
+      - run: composer install --no-dev --no-interaction
+      - run: php examples/run.php
+  psr-log:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        psr-log: ['1.1.*', '2.0.*', '3.0.*']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: composer update --no-interaction --prefer-dist --with 'psr/log:${{ matrix.psr-log }}'
+      - run: composer test
